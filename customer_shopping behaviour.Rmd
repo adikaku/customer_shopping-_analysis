@@ -1,0 +1,141 @@
+---
+title: "customer_shopping behaviour"
+output: html_document
+---
+
+## problem statemnt 
+
+A leading retail company wants to better understand its customers' shopping behavior in order to improve sales, customer satisfaction, and long-term loyalty. The management team has noticed changes in purchasing patterns across demographics, product categories, and sales channels (online vs. offline).\
+They are particularly interested in uncovering which factors, such as discounts, reviews, seasons, or payment preferences, drive consumer decisions and repeat purchases.\
+You are tasked with analyzing the company's consumer behavior dataset to answer the following
+overarching business question:\
+"How can the company leverage consumer shopping data to identify trends, improve customer engagement, and optimize marketing and product strategies?"\
+## steps to solve the problem
+
+### step1 :Loading the data 
+```{r}
+data<- read.csv ("customer_shopping_behavior.csv",header = TRUE)
+```
+displaying the data 
+```{r}
+head(data)
+```
+### step 2 : analyzing the data
+
+```{r}
+summary(data)
+```
+### step 3 :cleaning data 
+```{r}
+str(data)
+```
+checkig for any na values 
+```{r}
+colSums(is.na(data))
+
+```
+To fill these missing values , we should choose median over mean of column to fill them .
+why?
+Because mean consider outliers , whereas median doesnt.
+But we should also consider replacing mean of na with their specific category median rather than whole column median. because category is major column that can influence rating .
+```{r}
+# Number of unique categories
+length(unique(data$Category))
+
+# List all unique categories
+unique(data$Category)
+
+# Frequency of each category
+table(data$Category)
+```
+```{r}
+data$Review.Rating <- ave(
+  data$Review.Rating,
+  data$Category,
+  FUN = function(x) {
+    x[is.na(x)] <- median(x, na.rm = TRUE)
+    x
+  }
+)
+```
+
+```{r}
+colSums(is.na(data))
+```
+```{r}
+names(data) <- tolower(gsub("[. ]+", "_", names(data)))
+names(data)
+```
+### step 4 : feature engineering 
+
+creating a new column for frequency of days for purchase 
+```{r}
+install.packages("dplyr", repos = "https://cloud.r-project.org")
+```
+```{r}
+library(dplyr)
+
+data <- data %>% mutate(frequency_days = recode(
+    frequency_of_purchases,
+    "Fortnightly" = 14,
+    "Weekly" = 7,
+    "Monthly" = 30,
+    "Quarterly" = 90,
+    "Bi-Weekly" = 14,
+    "Annually" = 365,
+    "Every 3 Months" = 90
+  ))
+```
+
+removing duplicate columns 
+```{r}
+if (identical(data$discount_applied, data$promo_code_used)) {
+  data$promo_code_used <- NULL
+}
+```
+```{r}
+str(data)
+```
+```{r}
+
+```
+connecting to postgresql
+```{r}
+library(DBI)
+library(RPostgres)
+con <- dbConnect(
+  RPostgres::Postgres(),
+  dbname = "customer_behaviour",
+  host = "localhost",
+  port = 5432,
+  user = "aggarwaladi123",
+  password = ""
+)
+```
+
+```{r}
+dbIsValid(con)
+```
+
+```{r}
+dbListTables(con)
+```
+
+```{r}
+dbWriteTable(
+  con,
+  "customer_data",
+  data,
+  overwrite = TRUE)
+```
+
+
+```{r}
+anyDuplicated(data$customer_id)
+```
+
+
+```{r}
+dbGetQuery(con, "SELECT COUNT(*) FROM customer_data;")
+```
+
