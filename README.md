@@ -1,22 +1,36 @@
 # customer_shopping-_analysis
 
+# Customer Shopping Behaviour Analysis
 
-##1. Project Overview
+## Project Overview
 
+This project analyses customer shopping behaviour using a dataset containing 3,900 customer purchase records. The aim is to clean and transform the data, store it in PostgreSQL, and perform SQL-based analysis to identify purchasing patterns and customer trends.
 
-This project analyzes customer shopping behavior using transactional data from 3,900
-purchases across various product categories. The goal is to uncover insights into spending
-patterns, customer segments, product preferences, and subscription behavior to guide strategic
-business decisions.
+## Tools & Technologies
 
+- **R:** Data cleaning, preprocessing and feature engineering.
+- **PostgreSQL:** Data storage and querying.
+- **pgAdmin 4:** Database management.
+- **R Markdown:** Documenting the analysis and workflow.
 
+## Project Workflow
 
-##2. Dataset Summary
-- Rows: 3,900
-- Columns: 18
-- Key Features:
-- Customer demographics (Age, Gender, Location, Subscription Status)
-- Purchase details (Item Purchased, Category, Purchase Amount, Season, Size, Color)
-- Shopping behavior (Discount Applied, Promo Code Used, Previous Purchases, Frequency of
-Purchases, Review Rating, Shipping Type)
-- Missing Data: 37 values in Review Rating column
+1. **Data Cleaning:** Handled missing values and standardised column names.
+2. **Feature Engineering:** Created additional features, including numerical purchase frequency.
+3. **Database Integration:** Connected R to PostgreSQL and uploaded the processed dataset.
+4. **SQL Analysis:** Used SQL queries, aggregations, filtering, CASE statements and window functions to analyse customer behaviour.
+
+## Key Analysis
+
+- Revenue comparison by gender.
+- Customer spending patterns and discount usage.
+- Product popularity and review ratings.
+- Customer segmentation based on previous purchases.
+- Product rankings within each category.
+
+## Dataset
+
+The project uses the `customer_shopping_behavior.csv` dataset, containing 3,900 records of customer shopping activity.
+
+## Objective
+To develop a practical data analysis workflow combining R and SQL, from raw data preprocessing to database-driven analysis and insight generation.
